@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#05080e" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="description"
+      content="Sentinel is a fully static vulnerability scanner dashboard for triaging findings, tracking asset exposure and reviewing scan coverage."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Sentinel · Vulnerability Scanner Dashboard</title>
+    <!-- Blocking boot script applies the stored theme before first paint (no flash). -->
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="font-family: system-ui, sans-serif; padding: 48px; max-width: 560px; margin: 0 auto">
+        <h1 style="font-size: 20px">Sentinel needs JavaScript</h1>
+        <p style="color: #66788f; line-height: 1.6">
+          This dashboard renders entirely in the browser and makes no network requests. Enable JavaScript to view the
+          vulnerability report.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

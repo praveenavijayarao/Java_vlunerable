@@ -1,0 +1,119 @@
+/* ============================================================================
+   Design tokens — the single source of truth for Sentinel.
+   Dark is the default; `[data-theme='light']` is the opt-in alternate.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Canvas + surfaces */
+  --bg: #05080e;
+  --bg-soft: #080d15;
+  --surface: #0b1119;
+  --surface-2: #0f1721;
+  --surface-3: #151f2c;
+  --surface-hover: #111a25;
+
+  /* Hairlines */
+  --border: #1a2534;
+  --border-soft: #131c28;
+  --border-strong: #263445;
+
+  /* Type */
+  --text: #e9eff8;
+  --text-2: #9cabbf;
+  --text-3: #6b7d94;
+  --text-inverse: #060b13;
+
+  /* Brand */
+  --accent: #6a8dff;
+  --accent-strong: #4a72f7;
+  --accent-soft: rgba(106, 141, 255, 0.13);
+  --accent-line: rgba(106, 141, 255, 0.38);
+
+  /* Semantic severity */
+  --critical: #ff6377;
+  --high: #ff9f43;
+  --medium: #f2c94c;
+  --low: #4bb8ad;
+  --info: #8b9bb3;
+  --success: #3ddc97;
+
+  /* Depth */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 20px 44px -28px rgba(0, 0, 0, 0.9);
+  --shadow-3: 0 40px 90px -40px rgba(0, 0, 0, 0.95);
+
+  /* Geometry */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --pill: 999px;
+
+  /* Rhythm */
+  --gap-1: 4px;
+  --gap-2: 8px;
+  --gap-3: 12px;
+  --gap-4: 16px;
+  --gap-5: 22px;
+  --gap-6: 30px;
+  --gap-7: 40px;
+
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Layout */
+  --sidebar-w: 254px;
+  --topbar-h: 64px;
+  --content-max: 1420px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fast: 0.14s;
+  --base: 0.2s;
+  --slow: 0.32s;
+
+  /* Stacking */
+  --z-topbar: 30;
+  --z-sidebar: 45;
+  --z-scrim: 60;
+  --z-overlay: 61;
+  --z-palette: 70;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f5f7fb;
+  --bg-soft: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f8fc;
+  --surface-3: #edf1f8;
+  --surface-hover: #f0f4fa;
+
+  --border: #e3e9f2;
+  --border-soft: #edf1f7;
+  --border-strong: #cfd9e8;
+
+  --text: #0d1626;
+  --text-2: #52627a;
+  --text-3: #5b6b80;
+  --text-inverse: #ffffff;
+
+  --accent: #2f5ff5;
+  --accent-strong: #1f4fdc;
+  --accent-soft: rgba(47, 95, 245, 0.09);
+  --accent-line: rgba(47, 95, 245, 0.3);
+
+  --critical: #d92d4b;
+  --high: #b8620a;
+  --medium: #947000;
+  --low: #0f7d74;
+  --info: #5b6b80;
+  --success: #0f8a55;
+
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-2: 0 14px 30px -22px rgba(16, 24, 40, 0.4);
+  --shadow-3: 0 34px 70px -34px rgba(16, 24, 40, 0.35);
+}
