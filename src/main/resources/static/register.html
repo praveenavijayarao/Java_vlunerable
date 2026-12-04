@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account - UserHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a class="brand" href="/">UserHub</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login.html">Login</a>
+            <a href="/users.html">User Directory</a>
+        </nav>
+    </div>
+
+    <div class="container" style="max-width: 460px;">
+        <h1 class="page-title">Create your account</h1>
+        <p class="page-sub">Registration takes less than a minute.</p>
+
+        <div class="card">
+            <form id="registerForm">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+
+                <label for="secretNote">About you <span class="muted">(optional)</span></label>
+                <input type="text" id="secretNote" name="secretNote" placeholder="A short note shown on your profile">
+
+                <button type="submit" style="width:100%;">Create account</button>
+            </form>
+            <div class="result" id="result"></div>
+            <p class="muted" style="margin-top:16px;">
+                Already have an account? <a href="/login.html">Sign in</a>.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">&copy; 2026 UserHub. All rights reserved.</div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const payload = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                role: 'USER',
+                secretNote: document.getElementById('secretNote').value
+            };
+            const res = await fetch('/api/v1/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const text = await res.text();
+            const result = document.getElementById('result');
+            if (res.ok) {
+                try {
+                    const user = JSON.parse(text);
+                    result.textContent = 'Account created. Welcome, ' + user.username + '!';
+                    result.className = 'result success';
+                } catch (err) {
+                    result.textContent = text;
+                    result.className = 'result';
+                }
+            } else {
+                result.textContent = text;
+                result.className = 'result error';
+            }
+            result.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

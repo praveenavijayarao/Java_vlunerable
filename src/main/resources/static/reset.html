@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset password - UserHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a class="brand" href="/">UserHub</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login.html">Login</a>
+            <a href="/register.html">Register</a>
+        </nav>
+    </div>
+
+    <div class="container" style="max-width: 520px;">
+        <h1 class="page-title">Reset your password</h1>
+        <p class="page-sub">Enter your username and we will generate a reset link for your account.</p>
+
+        <div class="card">
+            <label for="username">Username</label>
+            <form class="inline-form" id="requestForm">
+                <input type="text" id="username" name="username" style="flex:1;" required>
+                <button type="submit">Request reset</button>
+            </form>
+            <div class="result" id="requestResult"></div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+            <h3 style="margin-bottom:12px;">Enter new password</h3>
+            <form id="confirmForm">
+                <label for="token">Reset token</label>
+                <input type="text" id="token" name="token" required>
+
+                <label for="newPassword">New password</label>
+                <input type="password" id="newPassword" name="newPassword" required>
+
+                <button type="submit" style="width:100%;">Change password</button>
+            </form>
+            <div class="result" id="confirmResult"></div>
+        </div>
+    </div>
+
+    <div class="footer">&copy; 2026 UserHub. All rights reserved.</div>
+
+    <script>
+        let currentUsername = '';
+
+        document.getElementById('requestForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            currentUsername = document.getElementById('username').value;
+            const res = await fetch('/password-reset/request?username=' + encodeURIComponent(currentUsername));
+            const text = await res.text();
+            const result = document.getElementById('requestResult');
+            result.textContent = text;
+            result.className = 'result';
+            result.style.display = 'block';
+        });
+
+        document.getElementById('confirmForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            if (!currentUsername) {
+                currentUsername = document.getElementById('username').value;
+            }
+            const params = new URLSearchParams({
+                username: currentUsername,
+                token: document.getElementById('token').value,
+                newPassword: document.getElementById('newPassword').value
+            });
+            const res = await fetch('/password-reset/confirm?' + params.toString());
+            const text = await res.text();
+            const result = document.getElementById('confirmResult');
+            result.textContent = text;
+            result.className = text.toLowerCase().includes('success') ? 'result success' : 'result';
+            result.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

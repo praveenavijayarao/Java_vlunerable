@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Directory - UserHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a class="brand" href="/">UserHub</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login.html">Login</a>
+            <a href="/register.html">Register</a>
+            <a href="/profile.html">My Profile</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">User Directory</h1>
+        <p class="page-sub">Browse and search registered users.</p>
+
+        <div class="card">
+            <form class="inline-form" id="searchForm">
+                <input type="text" id="term" name="term" placeholder="Search by username..." style="flex:1;">
+                <button type="submit">Search</button>
+            </form>
+            <div class="result" id="searchResult"></div>
+        </div>
+
+        <table id="usersTable">
+            <thead>
+                <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Profile</th></tr>
+            </thead>
+            <tbody id="usersBody">
+                <tr><td colspan="5" class="muted">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">&copy; 2026 UserHub. All rights reserved.</div>
+
+    <script>
+        async function loadUsers() {
+            const res = await fetch('/api/v1/users');
+            const users = await res.json();
+            const body = document.getElementById('usersBody');
+            body.innerHTML = '';
+            if (!users || users.length === 0) {
+                body.innerHTML = '<tr><td colspan="5" class="muted">No users found.</td></tr>';
+                return;
+            }
+            users.forEach(function (u) {
+                const row = document.createElement('tr');
+                row.innerHTML =
+                    '<td>' + u.id + '</td>' +
+                    '<td>' + u.username + '</td>' +
+                    '<td>' + (u.email || '-') + '</td>' +
+                    '<td><span class="tag">' + (u.role || 'USER') + '</span></td>' +
+                    '<td><a href="/profile.html?id=' + u.id + '">View</a></td>';
+                body.appendChild(row);
+            });
+        }
+
+        document.getElementById('searchForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const term = document.getElementById('term').value;
+            const res = await fetch('/search?term=' + encodeURIComponent(term));
+            const text = await res.text();
+            const result = document.getElementById('searchResult');
+            result.textContent = text;
+            result.className = 'result';
+            result.style.display = 'block';
+        });
+
+        loadUsers();
+    </script>
+</body>
+</html>

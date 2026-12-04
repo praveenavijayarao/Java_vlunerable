@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - UserHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a class="brand" href="/">UserHub</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/users.html">User Directory</a>
+            <a href="/login.html">Login</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">Administration</h1>
+        <p class="page-sub">Manage user accounts.</p>
+
+        <div class="card">
+            <p class="muted">User records are loaded below. Use the action column to remove an account.</p>
+            <div id="adminPanel">
+                <p class="muted">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">&copy; 2026 UserHub. All rights reserved.</div>
+
+    <script>
+        async function loadPanel() {
+            const res = await fetch('/admin');
+            const html = await res.text();
+            const holder = document.getElementById('adminPanel');
+            // Strip the outer <html>/<body> wrappers and keep the table.
+            const match = html.match(/<table[\s\S]*<\/table>/);
+            holder.innerHTML = match ? match[0] : html;
+        }
+        loadPanel();
+    </script>
+</body>
+</html>
