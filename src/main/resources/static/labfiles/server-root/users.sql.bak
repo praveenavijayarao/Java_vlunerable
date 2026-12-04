@@ -1,0 +1,22 @@
+-- Database backup: user_management
+-- Generated 2026-11-30 02:14:11
+-- WARNING: contains sensitive data
+
+CREATE TABLE `users` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(64) NOT NULL,
+  `email` varchar(128) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` varchar(32) DEFAULT 'USER',
+  PRIMARY KEY (`id`)
+);
+
+INSERT INTO `users` VALUES
+(1,'admin','admin@vulnlab.local','admin123','ADMIN'),
+(2,'alice','alice@vulnlab.local','password123','USER'),
+(3,'bob','bob@vulnlab.local','summer2024','USER'),
+(4,'charlie','charlie@vulnlab.local','qwerty','USER'),
+(5,'mallory','mallory@vulnlab.local','hunter2','USER');
+
+-- API KEYS
+-- stripe_key = sk_live_1111222233334444
